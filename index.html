@@ -1,1 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Sleep Apnea · Silent Risk Assessment</title>
+  <!-- Font Awesome 6 (professional icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts for modern typography -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      background: linear-gradient(145deg, #f6f9fc 0%, #e9f2f8 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: #1a2e3b;
+    }
+
+    .app-card {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 2.5rem;
+      box-shadow: 0 25px 50px -8px rgba(0, 20, 30, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      overflow: hidden;
+      padding: 2.5rem 2.8rem;
+      transition: all 0.2s ease;
+    }
+
+    @media (max-width: 700px) {
+      .app-card {
+        padding: 1.8rem 1.5rem;
+        border-radius: 2rem;
+      }
+    }
+
+    /* header */
+    .header-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid rgba(0, 128, 128, 0.15);
+      padding-bottom: 1.2rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #d0e9f0;
+      color: #0e5b6b;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      letter-spacing: 0.02em;
+      width: fit-content;
+    }
+
+    .badge i {
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b2c3a;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    h1 i {
+      color: #0e7c8c;
+      font-size: 2rem;
+    }
+
+    .subhead {
+      font-size: 1.1rem;
+      color: #2c4e5e;
+      font-weight: 400;
+      margin-top: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .subhead i {
+      color: #a94442;
+      font-size: 1.1rem;
+    }
+
+    .highlight {
+      background: linear-gradient(120deg, #f0f9ff 0%, #d4eefa 100%);
+      border-left: 6px solid #0e7c8c;
+      padding: 0.8rem 1.2rem;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      color: #124b5a;
+      margin: 1rem 0 0.5rem;
+    }
+
+    /* progress indicator */
+    .progress-track {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.8rem 0 1rem;
+    }
+
+    .step-dot {
+      height: 6px;
+      flex: 1;
+      background: #cbdbe4;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .step-dot.active {
+      background: #0e7c8c;
+      box-shadow: 0 0 10px #0e7c8c66;
+    }
+
+    /* form sections */
+    .form-step {
+      display: none;
+      animation: fadeSlide 0.3s ease;
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      0% { opacity: 0.3; transform: translateX(6px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    .question-block {
+      margin-bottom: 1.8rem;
+    }
+
+    .question-label {
+      font-weight: 600;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.8rem;
+      color: #113946;
+    }
+
+    .question-label i {
+      color: #0e7c8c;
+      width: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .q-hint {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #547a8a;
+      margin-left: 0.3rem;
+    }
+
+    /* options */
+    .options-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .opt-btn {
+      background: white;
+      border: 1.5px solid #bdd3de;
+      border-radius: 60px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #1d4557;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .opt-btn i {
+      color: #4e7f90;
+      font-size: 0.9rem;
+    }
+
+    .opt-btn:hover {
+      border-color: #0e7c8c;
+      background: #e8f4fa;
+    }
+
+    .opt-btn.selected {
+      background: #0e7c8c;
+      border-color: #0e7c8c;
+      color: white;
+      box-shadow: 0 6px 14px -4px #0e7c8c99;
+    }
+
+    .opt-btn.selected i {
+      color: white;
+    }
+
+    /* number/range */
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .range-wrap input[type="number"] {
+      border: 1.5px solid #bdd3de;
+      border-radius: 40px;
+      padding: 0.75rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      width: 130px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      transition: 0.15s;
+    }
+
+    .range-wrap input[type="number"]:focus {
+      outline: none;
+      border-color: #0e7c8c;
+      box-shadow: 0 0 0 3px #0e7c8c33;
+    }
+
+    .unit-label {
+      color: #547a8a;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    /* nav buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2.5rem;
+      gap: 1rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 60px;
+      padding: 0.9rem 2rem;
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: white;
+      color: #1d4557;
+      border: 1.5px solid #cbdbe4;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+    }
+
+    .btn-primary {
+      background: #0e7c8c;
+      color: white;
+      border: none;
+      box-shadow: 0 12px 22px -8px #0e7c8c99;
+    }
+
+    .btn-primary:hover {
+      background: #09616e;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary:hover {
+      background: #eef5f9;
+      border-color: #8bb7c7;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(0.6);
+    }
+
+    /* result panel */
+    .result-panel {
+      display: none;
+      animation: fadeSlide 0.4s ease;
+    }
+
+    .result-panel.active {
+      display: block;
+    }
+
+    .risk-badge {
+      font-size: 1.4rem;
+      font-weight: 700;
+      padding: 1rem 1.8rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      background: #fef7e0;
+      color: #9b5e00;
+      margin: 0.5rem 0 1.5rem;
+      border: 1px solid #ffe7b3;
+    }
+
+    .risk-high {
+      background: #ffefed;
+      color: #b33f36;
+      border-color: #ffc9c2;
+    }
+
+    .risk-low {
+      background: #e4f5e7;
+      color: #1b6b3c;
+      border-color: #b8e0c5;
+    }
+
+    .clinic-card {
+      background: white;
+      border-radius: 2rem;
+      padding: 2rem 2rem 2rem 2.5rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 40, 50, 0.2);
+      border: 1px solid #d7e9f2;
+      margin: 1.5rem 0 1rem;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .clinic-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0e5b6b;
+      letter-spacing: -0.02em;
+    }
+
+    .clinic-logo i {
+      font-size: 2.2rem;
+      color: #0e7c8c;
+    }
+
+    .clinic-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.98rem;
+      color: #1d3b48;
+      padding: 0.3rem 0;
+    }
+
+    .clinic-detail i {
+      width: 1.5rem;
+      color: #0e7c8c;
+      font-size: 1.1rem;
+      margin-top: 0.1rem;
+    }
+
+    .reg-phone {
+      background: #e2f0f5;
+      border-radius: 50px;
+      padding: 0.6rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 600;
+      color: #0e4b5a;
+      margin-top: 0.5rem;
+      width: fit-content;
+      font-size: 1.1rem;
+    }
+
+    .reg-phone i {
+      font-size: 1.2rem;
+    }
+
+    .disclaimer {
+      font-size: 0.85rem;
+      color: #5b7e8d;
+      margin-top: 1.5rem;
+      border-top: 1px dashed #c2dae5;
+      padding-top: 1.2rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: flex-start;
+    }
+
+    .disclaimer i {
+      color: #b36b3f;
+    }
+
+    /* utility */
+    .mt-2 { margin-top: 1rem; }
+    .text-center { text-align: center; }
+    .hidden { display: none; }
+
+  </style>
+</head>
+<body>
+  <div class="app-card" id="appCard">
+    <!-- HEADER (always visible) -->
+    <div class="header-section">
+      <div class="badge">
+        <i class="fas fa-lungs"></i> SLEEP APNEA · SILENT RISK
+      </div>
+      <h1>
+        <i class="fas fa-heart-pulse"></i> 
+        Sleep Apnea is a <span style="color:#0e7c8c;">secondary root cause</span>
+      </h1>
+      <div class="subhead">
+        <i class="fas fa-exclamation-triangle"></i> 
+        of heart attacks, strokes, and hypoxia — often undiagnosed.
+      </div>
+      <div class="highlight">
+        <i class="fas fa-stethoscope" style="margin-right: 8px;"></i>
+        Take this 2‑minute assessment. We’ll match your symptoms + BMI with clinical risk.
+      </div>
+    </div>
+
+    <!-- PROGRESS DOTS -->
+    <div class="progress-track" id="progressTrack">
+      <div class="step-dot active" data-step="0"></div>
+      <div class="step-dot" data-step="1"></div>
+      <div class="step-dot" data-step="2"></div>
+    </div>
+
+    <!-- FORM STEPS CONTAINER -->
+    <div id="formSteps">
+      <!-- STEP 1: snoring / frequency / witnessed apnea -->
+      <div class="form-step active" data-step="0">
+        <div class="question-block">
+          <div class="question-label">
+            <i class="fas fa-volume-high"></i> 1. Do you snore?
+          </div>
+          <div class="options-grid" id="snoringOptions">
+            <div class="opt-btn" data-value="yes"><i class="fas fa-check"></i> Yes</div>
+            <div class="opt-btn" data-value="no"><i class="fas fa-times"></i> No</div>
+            <div class="opt-btn" data-value="sometimes"><i class="fas fa-question"></i> Sometimes</div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">
+            <i class="fas fa-clock"></i> 2. How often do you snore?
+          </div>
+          <div class="options-grid" id="frequencyOptions">
+            <div class="opt-btn" data-value="rarely"><i class="fas fa-moon"></i> Rarely</div>
+            <div class="opt-btn" data-value="sometimes"><i class="fas fa-cloud-moon"></i> Sometimes</div>
+            <div class="opt-btn" data-value="often"><i class="fas fa-bed"></i> Often</div>
+            <div class="opt-btn" data-value="always"><i class="fas fa-bolt"></i> Always</div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">
+            <i class="fas fa-eye-slash"></i> 3. Has anyone seen you stop breathing during sleep?
+          </div>
+          <div class="options-grid" id="witnessedOptions">
+            <div class="opt-btn" data-value="yes"><i class="fas fa-check"></i> Yes</div>
+            <div class="opt-btn" data-value="no"><i class="fas fa-times"></i> No</div>
+            <div class="opt-btn" data-value="unknown"><i class="fas fa-circle-question"></i> Not sure</div>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <div></div> <!-- spacer -->
+          <button class="btn btn-primary" id="nextToStep2">Continue <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 2: daytime sleepiness, fatigue, BMI (weight/height) -->
+      <div class="form-step" data-step="1">
+        <div class="question-block">
+          <div class="question-label">
+            <i class="fas fa-sleep"></i> 4. Do you often feel excessively sleepy during the day?
+          </div>
+          <div class="options-grid" id="sleepyOptions">
+            <div class="opt-btn" data-value="no"><i class="fas fa-sun"></i> No, I'm alert</div>
+            <div class="opt-btn" data-value="mild"><i class="fas fa-cloud-sun"></i> Mild drowsiness</div>
+            <div class="opt-btn" data-value="moderate"><i class="fas fa-cloud"></i> Moderate / daily</div>
+            <div class="opt-btn" data-value="severe"><i class="fas fa-moon"></i> Severe / fall asleep</div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">
+            <i class="fas fa-head-side-cough"></i> 5. Morning headaches or dry mouth?
+          </div>
+          <div class="options-grid" id="morningOptions">
+            <div class="opt-btn" data-value="no"><i class="fas fa-times"></i> No</div>
+            <div class="opt-btn" data-value="occasionally"><i class="fas fa-circle"></i> Occasionally</div>
+            <div class="opt-btn" data-value="frequently"><i class="fas fa-check"></i> Frequently</div>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <div class="question-label">
+            <i class="fas fa-weight-scale"></i> 6. Your weight & height (BMI)
+          </div>
+          <div class="range-wrap">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <input type="number" id="weightInput" placeholder="Weight" min="30" max="250" step="0.5" value=""> 
+              <span class="unit-label">kg</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <input type="number" id="heightInput" placeholder="Height" min="120" max="230" step="0.5" value="">
+              <span class="unit-label">cm</span>
+            </div>
+            <div id="bmiPreview" style="font-weight: 600; color: #0e5b6b; font-size: 1rem; background: #e2f0f5; padding: 0.5rem 1.2rem; border-radius: 40px;">
+              BMI: —
+            </div>
+          </div>
+          <div style="font-size: 0.85rem; color: #547a8a; margin-top: 0.7rem;">
+            <i class="fas fa-info-circle"></i> BMI ≥ 30 significantly increases sleep apnea risk.
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" id="backToStep1"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" id="nextToStep3">Review <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 3: final submit (keep engagement) -->
+      <div class="form-step" data-step="2">
+        <div class="question-block">
+          <div class="question-label">
+            <i class="fas fa-clipboard-check"></i> Ready to see your risk?
+          </div>
+          <p style="color: #2c4e5e; font-size: 1rem; margin-bottom: 1rem;">
+            We’ll combine your symptoms and BMI to estimate whether a sleep study is recommended.
+          </p>
+        </div>
+        <div class="nav-buttons">
+          <button class="btn btn-secondary" id="backToStep2"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn btn-primary" id="evaluateBtn" style="background: #09616e; padding: 1rem 2.2rem;">
+            <i class="fas fa-chart-simple"></i> Evaluate my risk
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT PANEL (hidden by default) -->
+    <div class="result-panel" id="resultPanel">
+      <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem; color: #113946;">
+        <i class="fas fa-notes-medical" style="color: #0e7c8c;"></i> Your assessment
+      </h2>
+      <div id="riskBadgeContainer"></div>
+      <div id="bmiResultDisplay" style="margin: 1rem 0; font-size: 1.05rem; background: #f0f7fb; padding: 1rem 1.5rem; border-radius: 1.5rem;"></div>
+
+      <!-- Clinic card (logo, doctor, reg no, phone) -->
+      <div class="clinic-card" id="clinicCard">
+        <div class="clinic-logo">
+          <i class="fas fa-ear-listen"></i> Dr. Sarans ENT Clinic
+        </div>
+        <div class="clinic-detail">
+          <i class="fas fa-user-md"></i> <span><strong>Dr. Saran</strong> · MBBS, MS (ENT), Sleep Apnea Specialist</span>
+        </div>
+        <div class="clinic-detail">
+          <i class="fas fa-id-card"></i> <span>Reg. No: <strong>KMC/ENT/4821</strong> (Karnataka Medical Council)</span>
+        </div>
+        <div class="clinic-detail">
+          <i class="fas fa-location-dot"></i> <span>2nd Floor, Sunrise Medical Plaza, 12th Main, Indiranagar, Bengaluru – 560038</span>
+        </div>
+        <div class="reg-phone">
+          <i class="fas fa-phone-volume"></i> 98432 60930
+        </div>
+        <div class="clinic-detail" style="margin-top: 0.8rem; font-style: italic; color: #3b6779;">
+          <i class="fas fa-calendar-check"></i> <span>Book a sleep study consultation — early detection saves lives.</span>
+        </div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="disclaimer">
+        <i class="fas fa-triangle-exclamation"></i>
+        <span>This is a screening tool, not a diagnosis. Always consult a qualified ENT or sleep specialist for a definitive sleep study (polysomnography).</span>
+      </div>
+
+      <div class="nav-buttons" style="justify-content: flex-end; margin-top: 1.5rem;">
+        <button class="btn btn-secondary" id="restartBtn"><i class="fas fa-rotate-left"></i> Restart assessment</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      // ----- STATE -----
+      const state = {
+        snoring: null,
+        frequency: null,
+        witnessed: null,
+        sleepy: null,
+        morning: null,
+        weight: null,
+        height: null,
+        bmi: null
+      };
+
+      // ----- DOM ELEMENTS -----
+      const steps = document.querySelectorAll('.form-step');
+      const progressDots = document.querySelectorAll('.step-dot');
+      const formSteps = document.getElementById('formSteps');
+      const resultPanel = document.getElementById('resultPanel');
+      const riskBadgeContainer = document.getElementById('riskBadgeContainer');
+      const bmiResultDisplay = document.getElementById('bmiResultDisplay');
+      const clinicCard = document.getElementById('clinicCard');
+
+      // Buttons
+      const nextToStep2 = document.getElementById('nextToStep2');
+      const nextToStep3 = document.getElementById('nextToStep3');
+      const backToStep1 = document.getElementById('backToStep1');
+      const backToStep2 = document.getElementById('backToStep2');
+      const evaluateBtn = document.getElementById('evaluateBtn');
+      const restartBtn = document.getElementById('restartBtn');
+
+      // Inputs
+      const weightInput = document.getElementById('weightInput');
+      const heightInput = document.getElementById('heightInput');
+      const bmiPreview = document.getElementById('bmiPreview');
+
+      // ----- HELPER: update progress dots -----
+      function setActiveStep(stepIndex) {
+        steps.forEach((s, idx) => {
+          s.classList.toggle('active', idx === stepIndex);
+        });
+        progressDots.forEach((dot, idx) => {
+          dot.classList.toggle('active', idx <= stepIndex);
+        });
+      }
+
+      // ----- BMI live preview -----
+      function updateBMIPreview() {
+        const w = parseFloat(weightInput.value);
+        const h = parseFloat(heightInput.value);
+        if (w > 20 && h > 100) {
+          const bmi = (w / ((h/100) ** 2)).toFixed(1);
+          bmiPreview.textContent = `BMI: ${bmi}`;
+          state.bmi = parseFloat(bmi);
+          state.weight = w;
+          state.height = h;
+        } else {
+          bmiPreview.textContent = 'BMI: —';
+          state.bmi = null;
+        }
+      }
+      weightInput.addEventListener('input', updateBMIPreview);
+      heightInput.addEventListener('input', updateBMIPreview);
+
+      // ----- option button selection (generic) -----
+      function setupOptionGroup(containerId, stateKey) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.querySelectorAll('.opt-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            // remove selected from all siblings
+            container.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            const val = btn.dataset.value;
+            state[stateKey] = val;
+            console.log(`state.${stateKey} = ${val}`);
+          });
+        });
+      }
+
+      // setup all groups
+      setupOptionGroup('snoringOptions', 'snoring');
+      setupOptionGroup('frequencyOptions', 'frequency');
+      setupOptionGroup('witnessedOptions', 'witnessed');
+      setupOptionGroup('sleepyOptions', 'sleepy');
+      setupOptionGroup('morningOptions', 'morning');
+
+      // ----- validation before step navigation -----
+      function validateStep1() {
+        if (!state.snoring) {
+          alert('Please answer if you snore.');
+          return false;
+        }
+        if (!state.frequency) {
+          alert('Please select how often you snore.');
+          return false;
+        }
+        if (!state.witnessed) {
+          alert('Please answer if anyone witnessed pauses in breathing.');
+          return false;
+        }
+        return true;
+      }
+
+      function validateStep2() {
+        if (!state.sleepy) {
+          alert('Please select your daytime sleepiness level.');
+          return false;
+        }
+        if (!state.morning) {
+          alert('Please answer about morning headaches/dry mouth.');
+          return false;
+        }
+        const w = parseFloat(weightInput.value);
+        const h = parseFloat(heightInput.value);
+        if (!w || !h || w < 30 || h < 120) {
+          alert('Please enter valid weight (≥30 kg) and height (≥120 cm).');
+          return false;
+        }
+        // update state with current values
+        state.weight = w;
+        state.height = h;
+        state.bmi = parseFloat((w / ((h/100) ** 2)).toFixed(1));
+        return true;
+      }
+
+      // ----- navigation events -----
+      nextToStep2.addEventListener('click', () => {
+        if (validateStep1()) {
+          setActiveStep(1);
+        }
+      });
+
+      backToStep1.addEventListener('click', () => {
+        setActiveStep(0);
+      });
+
+      nextToStep3.addEventListener('click', () => {
+        if (validateStep2()) {
+          setActiveStep(2);
+        }
+      });
+
+      backToStep2.addEventListener('click', () => {
+        setActiveStep(1);
+      });
+
+      // ----- EVALUATE & SHOW RESULT -----
+      function evaluateRisk() {
+        // ensure all state is fresh
+        if (!state.snoring || !state.frequency || !state.witnessed || !state.sleepy || !state.morning) {
+          alert('Please complete all questions before evaluating.');
+          return;
+        }
+        const w = parseFloat(weightInput.value);
+        const h = parseFloat(heightInput.value);
+        if (!w || !h) {
+          alert('Please enter weight and height.');
+          return;
+        }
+        state.weight = w;
+        state.height = h;
+        state.bmi = parseFloat((w / ((h/100) ** 2)).toFixed(1));
+
+        // --- RISK SCORING (clinical-inspired, not a real diagnostic) ---
+        let riskPoints = 0;
+
+        // Snoring
+        if (state.snoring === 'yes') riskPoints += 2;
+        else if (state.snoring === 'sometimes') riskPoints += 1;
+
+        // Frequency
+        if (state.frequency === 'always') riskPoints += 2;
+        else if (state.frequency === 'often') riskPoints += 1.5;
+        else if (state.frequency === 'sometimes') riskPoints += 0.5;
+
+        // Witnessed apnea
+        if (state.witnessed === 'yes') riskPoints += 3;
+        else if (state.witnessed === 'unknown') riskPoints += 0.5;
+
+        // Daytime sleepiness
+        if (state.sleepy === 'severe') riskPoints += 2.5;
+        else if (state.sleepy === 'moderate') riskPoints += 1.8;
+        else if (state.sleepy === 'mild') riskPoints += 0.8;
+
+        // Morning symptoms
+        if (state.morning === 'frequently') riskPoints += 1.8;
+        else if (state.morning === 'occasionally') riskPoints += 0.8;
+
+        // BMI points
+        const bmi = state.bmi;
+        if (bmi >= 35) riskPoints += 3.5;
+        else if (bmi >= 30) riskPoints += 2.5;
+        else if (bmi >= 25) riskPoints += 1.2;
+
+        // interpret risk
+        const highRiskThreshold = 6.5;
+        const moderateThreshold = 3.5;
+
+        let riskLevel, badgeClass, adviceText, riskIcon;
+
+        if (riskPoints >= highRiskThreshold) {
+          riskLevel = 'High risk for sleep apnea';
+          badgeClass = 'risk-high';
+          adviceText = 'Your symptoms strongly suggest moderate-to-severe sleep apnea. A sleep study (polysomnography) is highly recommended.';
+          riskIcon = '<i class="fas fa-exclamation-circle"></i>';
+        } else if (riskPoints >= moderateThreshold) {
+          riskLevel = 'Moderate risk / Possible sleep apnea';
+          badgeClass = '';
+          adviceText = 'You have several risk factors. Consider a sleep study and consult a specialist.';
+          riskIcon = '<i class="fas fa-circle-exclamation"></i>';
+        } else {
+          riskLevel = 'Low risk (but stay aware)';
+          badgeClass = 'risk-low';
+          adviceText = 'Your symptoms are minimal, but if you notice pauses in breathing or worsening fatigue, consult a doctor.';
+          riskIcon = '<i class="fas fa-check-circle"></i>';
+        }
+
+        // Build result HTML
+        const badgeHtml = `
+          <div class="risk-badge ${badgeClass}" style="background: ${riskLevel.includes('High') ? '#ffefed' : (riskLevel.includes('Low') ? '#e4f5e7' : '#fef7e0')}; color: ${riskLevel.includes('High') ? '#b33f36' : (riskLevel.includes('Low') ? '#1b6b3c' : '#9b5e00')}; border-color: ${riskLevel.includes('High') ? '#ffc9c2' : (riskLevel.includes('Low') ? '#b8e0c5' : '#ffe7b3')};">
+            ${riskIcon} ${riskLevel}
+          </div>
+        `;
+
+        const bmiHtml = `
+          <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+            <i class="fas fa-calculator" style="color: #0e7c8c; font-size: 1.3rem;"></i>
+            <span><strong>Your BMI:</strong> ${bmi} kg/m²  (Weight: ${w} kg, Height: ${h} cm)</span>
+            <span style="background: #d9eaf1; padding: 0.3rem 1rem; border-radius: 30px; font-size: 0.9rem;">
+              ${bmi >= 30 ? 'Obesity range' : (bmi >= 25 ? 'Overweight' : 'Normal/Underweight')}
+            </span>
+          </div>
+          <p style="margin-top: 0.6rem; color: #1d4557;">${adviceText}</p>
+        `;
+
+        riskBadgeContainer.innerHTML = badgeHtml;
+        bmiResultDisplay.innerHTML = bmiHtml;
+
+        // Show result panel, hide form steps & progress
+        formSteps.style.display = 'none';
+        document.getElementById('progressTrack').style.display = 'none';
+        resultPanel.classList.add('active');
+      }
+
+      // restart
+      function restartAssessment() {
+        // reset state
+        state.snoring = null;
+        state.frequency = null;
+        state.witnessed = null;
+        state.sleepy = null;
+        state.morning = null;
+        state.weight = null;
+        state.height = null;
+        state.bmi = null;
+
+        // clear selections
+        document.querySelectorAll('.opt-btn.selected').forEach(btn => btn.classList.remove('selected'));
+        weightInput.value = '';
+        heightInput.value = '';
+        bmiPreview.textContent = 'BMI: —';
+
+        // show form, hide result
+        formSteps.style.display = 'block';
+        document.getElementById('progressTrack').style.display = 'flex';
+        resultPanel.classList.remove('active');
+        setActiveStep(0);
+      }
+
+      evaluateBtn.addEventListener('click', evaluateRisk);
+      restartBtn.addEventListener('click', restartAssessment);
+
+      // initial step active
+      setActiveStep(0);
+
+      // if user click on dots not needed, but we keep it.
+      // also ensure that the result panel is not active initially.
+      resultPanel.classList.remove('active');
+    })();
+  </script>
+</body>
+</html>
